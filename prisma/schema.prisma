@@ -1,0 +1,30 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "debian-openssl-1.1.x"]
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Question {
+  id            String   @id @default(cuid())
+  text          String
+  type          String   // 'multiple_choice' or 'true_false'
+  options       String[]
+  correctAnswer String
+  topic         String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model QuizAttempt {
+  id             String   @id @default(cuid())
+  userId         String
+  score          Int
+  totalQuestions Int
+  answers        Json     // تفاصيل الإجابات
+  date           DateTime @default(now())
+}
